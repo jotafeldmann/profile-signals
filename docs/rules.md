@@ -6,8 +6,12 @@ apply at once to open LinkedIn tabs; **Reset to defaults** returns to the file.
 
 - **Priority** is the order of the rules: shown and checked top to bottom. ↑ ↓ reorder them.
 - **Weight** is how much a rule counts. Each rule gives green (1 point), yellow (0.5) or red (0); the score is
-  the weighted average of the rules that could be checked. By default 80% or more is green, 50% or more is
-  yellow, anything lower is red. A field LinkedIn did not show is left out of the score.
+  the weighted average of the rules that could be checked. A field LinkedIn did not show is left out of the
+  score. Weight 0 makes a hard gate a pure limit: passing it adds nothing, and the panel shows it grey with
+  "no points".
+- **Green only when every rule is green** (on by default, ADR-013): a profile is green only when every rule
+  that could be checked is green. Otherwise the score decides: 50% or more is yellow, lower is red. Turned off,
+  75% or more is green.
 - **Hard gate** lets one rule decide on its own: a red gate makes the profile red, a yellow gate caps it at
   yellow, and a gate that could not be checked also caps it at yellow. That is when the About panel was read without
   the field; when the panel could not be opened at all, there is no verdict: the dot is a grey **?** (ADR-012).
@@ -16,9 +20,21 @@ apply at once to open LinkedIn tabs; **Reset to defaults** returns to the file.
 
 | Rule            | Weight | Hard gate | Green                  | Yellow       | Red           |
 | --------------- | ------ | --------- | ---------------------- | ------------ | ------------- |
-| Account created | 5      | yes       | before 2016            | 2016 to 2022 | after 2022    |
+| Account created | 0      | yes       | before 2016 (no points) | 2016 to 2022 | after 2022    |
 | Verifications   | 3      | no        | any verification shown | none shown   | (never)       |
-| Connections     | 2      | no        | 100 or more            | 20 to 99     | fewer than 20 |
+| Connections     | 3      | no        | 100 or more            | 20 to 99     | fewer than 20 |
+
+An old account is not a good sign by itself: accounts are bought, aged on purpose or left unused. So account
+age only limits the color, never raises it, and green needs every rule green (ADR-013):
+
+| Example                                  | Color  | Why                                              |
+| ---------------------------------------- | ------ | ------------------------------------------------ |
+| 2013, 500+, verified                     | green  | every rule green                                 |
+| 2013, 500+, no verification              | yellow | verifications not green; score 75%               |
+| 2013, 1 connection, verified             | yellow | connections red; score 50%                       |
+| 2013, 1 connection, no verification      | red    | score 25%                                        |
+| 2019, 500+, verified                     | yellow | the account-age gate caps it                     |
+| 2024, 500+, verified                     | red    | the account-age gate                             |
 
 Accounts created after 2022 are red by default because late 2022 began the generative-AI era (ChatGPT
 launched in November 2022): realistic photos, CVs and posts became cheap, and fake profiles became easy to

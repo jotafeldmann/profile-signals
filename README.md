@@ -73,7 +73,8 @@ Everything that decides the color is a setting: **Settings** in the panel, or ri
   gate caps it at yellow. By default only **Account created** is a gate.
 - **Rules:** turn each one on or off, reorder them (the order is the priority), set its weight and its
   limits (the years, the connection counts, the color when nothing is shown).
-- **Verdict:** the score from which a profile is green (80%) or yellow (50%).
+- **Verdict:** green only when every rule is green (default), and the score from which a profile is yellow
+  (50%) or, with that switch off, green (75%). An old account alone never makes a profile green.
 - **Collection:** automatic on every profile (default) or only when you click.
 - **Cache:** on or off, and how many days a result is kept (90).
 - **Share with your team:** download your settings as a file, or copy them, and send them; a teammate loads

@@ -25,7 +25,7 @@
     const t = card.innerText || '';
     const match = regex => clean(t.match(regex)?.[1]);
     return {
-      connections: match(/([\d.,]+\s*\+?)\s+(?:connections|conexões|conexoes)(?=\s|$|[·,.])/i),
+      connections: match(/([\d.,]+\s*\+?)\s+(?:connections?|conexões|conexoes|conexão|conexao)(?=\s|$|[·,.])/i),
       followers: match(/([\d.,]+\s*\+?)\s+(?:followers|seguidores)\b/i),
       mutual: match(/([\d.,]+)\s+(?:other\s+|outras?\s+)?(?:mutual connections?|conex(?:ões|oes|ão) em comum)/i),
       degree: match(/(?:^|\s|·)(1st|2nd|3rd\+?|[123]º)(?=\s|$|·)/im)
@@ -53,6 +53,9 @@
     return `~${n} month${n === 1 ? '' : 's'}`;
   }
 
+  // A line saying the member has no verification; verdict.js reads the same phrases as "none shown".
+  const NONE = /(?:\bno verifications?\b|\bnot verified\b|\b(?:doesn[’']t|does not) have any verifications?\b|\bhas no verifications?\b|nenhuma verificaç|não verificad|não (?:tem|possui) (?:nenhuma )?verificaç)/i;
+
   function extractAbout(d, now = new Date()) {
     const lines = (d.innerText || '').split(/\n+/).map(clean).filter(Boolean);
     function value(pattern) {
@@ -76,7 +79,7 @@
     }
     let verification = block.join('; ') || value(/^(?:verifications?|verificaç(?:ão|ões))\s*:?/i);
     // Only report what the panel says. Never treat missing text as zero.
-    if (!verification) { const found = lines.find(l => /^(?:no verifications|not verified|nenhuma verificaç|não verificado)/i.test(l)); if (found) verification = found; }
+    if (!verification) { const found = lines.find(l => NONE.test(l)); if (found) verification = found; }
     const types = lines.filter(l => !/^(?:add|adicione)\b/i.test(l) && /(?:identity|workplace|education|identidade|local de trabalho|formação acadêmica).*(?:verified|verification|verificad|verificaç)|(?:verified|verification|verificad|verificaç).*(?:identity|workplace|education|identidade|local de trabalho|formação acadêmica)/i.test(l));
     if (!block.length && types.length) verification = [verification, ...types].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join('; ');
     return {created, age: ageFrom(created, now), photo, contact, verification};

@@ -4,6 +4,7 @@
     ['degree','Connection degree'], ['followers','Followers'], ['mutual','Mutual connections'],
     ['photo','Profile photo updated'], ['contact','Contact info updated'], ['verification','Verifications']
   ];
+  // A passed rule with weight 0 (a pure limit, ADR-013) is drawn grey with "no points": it says nothing good.
   // Rule colors are the verdict. Blue is only the loading ring and grey means "no verdict".
   const COLORS = {green:'#18864b', yellow:'#e1ab00', red:'#c83232', grey:'#80868b', blue:'#0a66c2'};
   const NAMES = {green:'Green', yellow:'Yellow', red:'Red'};
@@ -70,7 +71,7 @@
     if(state?.fromCache&&!step)p.append(el('p',cacheText(state),'cache'));
     if(!step&&state?.status!=='unread'&&v?.results?.length){
       p.append(el('h3','Rules'));const dl=el('dl');
-      for(const r of v.results){const row=el('div',null,'line');const dt=el('dt');dt.append(mini(r.color),el('span',r.label));if(r.hardGate)dt.append(el('span','gate','gate'));row.append(dt,el('dd',r.reason));dl.append(row);}
+      for(const r of v.results){const row=el('div',null,'line');const dt=el('dt');dt.append(mini(r.neutral?null:r.color),el('span',r.label));if(r.hardGate)dt.append(el('span','gate','gate'));row.append(dt,el('dd',r.neutral?r.reason+' · no points':r.reason));dl.append(row);}
       p.append(dl);
     }
     p.append(el('h3','Collected'));

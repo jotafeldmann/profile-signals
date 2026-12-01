@@ -45,6 +45,15 @@ test('automatic collection rates each profile by the rules', async ({page, worke
   await expect(panel(page)).toContainText('No verifications');
 });
 
+test('an old account with 1 connection and no verification is red', async ({page, worker}) => {
+  await configure(worker, automatic);
+  await openProfile(page, 'old-lonely');
+  await expect(dot(page)).toHaveAttribute('aria-label', /Red: Weighted score 25%/, {timeout: 10_000});
+  await dot(page).click();
+  await expect(panel(page)).toContainText('2013, before 2016 · no points');
+  await expect(panel(page)).toContainText('doesn’t have any verifications yet');
+});
+
 test('automatic collection retries when the page ignores early clicks', async ({page, worker}) => {
   await configure(worker, automatic);
   await openProfile(page, 'slow-start');
@@ -120,10 +129,14 @@ test('the settings tab saves the collection switch and refuses bad thresholds', 
   await page.goto(`chrome-extension://${extensionId}/options.html`);
   await expect(page.locator('#status')).toHaveText('Using the defaults from rules.json.');
   await expect(page.locator('#automatic')).toBeChecked();
+  await expect(page.locator('#allGreen')).toBeChecked();
   await page.locator('#automatic').uncheck();
+  await page.locator('#allGreen').uncheck();
   await page.getByRole('button', {name: 'Save'}).click();
   await expect(page.locator('#status')).toHaveText('Saved. Open LinkedIn tabs use it now.');
-  expect(await worker.evaluate(async () => (await chrome.storage.local.get('config')).config.collection.automatic)).toBe(false);
+  const saved = await worker.evaluate(async () => (await chrome.storage.local.get('config')).config);
+  expect(saved.collection.automatic).toBe(false);
+  expect(saved.verdict.greenOnlyIfAllGreen).toBe(false);
 
   await page.locator('#yellowAt').fill('90');
   await page.getByRole('button', {name: 'Save'}).click();

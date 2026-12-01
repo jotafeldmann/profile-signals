@@ -65,11 +65,12 @@
 
   <section>
     <h2>Verdict</h2>
-    <p class="help">Each rule gives green (1 point), yellow (0.5) or red (0). The score is the weighted average of the rules that could be checked. A hard gate overrides the score: a red gate makes the profile red, a yellow gate caps it at yellow, an unchecked gate caps it at yellow.</p>
+    <p class="help">Each rule gives green (1 point), yellow (0.5) or red (0). The score is the weighted average of the rules that could be checked. A hard gate overrides the score: a red gate makes the profile red, a yellow gate caps it at yellow, an unchecked gate caps it at yellow. A hard gate with weight 0 only limits: passing it adds nothing.</p>
     <div class="grid">
       <label>Green from score (%)<input id="greenAt" type="number" min="0" max="100" step="1"></label>
       <label>Yellow from score (%)<input id="yellowAt" type="number" min="0" max="100" step="1"></label>
     </div>
+    <label class="check" style="margin-top:12px"><input id="allGreen" type="checkbox"> Green only when every rule is green (otherwise the score decides between yellow and red)</label>
     <div class="scale"><span class="dot" style="background:var(--red)"></span>below yellow <span class="dot" style="background:var(--yellow)"></span>yellow <span class="dot" style="background:var(--green)"></span>green</div>
   </section>
 

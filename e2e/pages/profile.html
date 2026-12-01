@@ -48,6 +48,8 @@
     'slow-start': {name: 'Slow Start', headline: 'Designer', network: '2nd · 250 connections', hydrateMs: 1500, about: ['Joined', 'June 2011', ...VERIFIED]},
     // A cold start: the network line shows up after 3 s and clicks count only after 7 s, longer than a few quick tries.
     'cold-start': {name: 'Cold Start', headline: 'Developer', network: '2nd · 320 connections', networkMs: 3000, hydrateMs: 7000, about: ['Joined', 'August 2012', ...VERIFIED]},
+    // An old account with a single connection whose panel says, in a sentence, that it has no verification.
+    'old-lonely': {name: 'Quiet Example', headline: 'Consultant', network: '3rd · 1 connection', about: ['Joined', 'July 2013', 'Verifications', 'Quiet doesn’t have any verifications yet.', 'Learn more']},
     // Never answers clicks by itself (hydrateMs null): the test decides when it does, through __fixture.hydrated.
     'never-ready': {name: 'Never Ready', headline: 'Writer', network: '2nd · 410 connections', hydrateMs: null, about: ['Joined', 'January 2010', ...VERIFIED]}
   };

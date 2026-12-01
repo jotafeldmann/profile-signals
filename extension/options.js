@@ -54,6 +54,7 @@ function render() {
   config.verdict ??= {}; config.cache ??= {}; config.collection ??= {};
   $('#greenAt').value = Math.round((config.verdict.greenAtLeast ?? 0.8) * 100);
   $('#yellowAt').value = Math.round((config.verdict.yellowAtLeast ?? 0.5) * 100);
+  $('#allGreen').checked = config.verdict.greenOnlyIfAllGreen === true;
   $('#automatic').checked = config.collection.automatic !== false;
   $('#cacheOn').checked = config.cache.enabled !== false;
   $('#cacheDays').value = config.cache.days ?? 90;
@@ -72,6 +73,7 @@ async function countCache() {
 
 $('#greenAt').oninput = e => { config.verdict.greenAtLeast = num(e.target.value) / 100; changed(); };
 $('#yellowAt').oninput = e => { config.verdict.yellowAtLeast = num(e.target.value) / 100; changed(); };
+$('#allGreen').onchange = e => { config.verdict.greenOnlyIfAllGreen = e.target.checked; changed(); };
 $('#automatic').onchange = e => { config.collection.automatic = e.target.checked; changed(); };
 $('#cacheOn').onchange = e => { config.cache.enabled = e.target.checked; changed(); };
 $('#cacheDays').oninput = e => { config.cache.days = num(e.target.value); changed(); };

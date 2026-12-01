@@ -17,5 +17,6 @@ ADR with status `rejected` and its reason.
 | [ADR-010](ADR-010-update-notice.md) | accepted | a newer release is announced, not installed | 2026-11-27 |
 | [ADR-011](ADR-011-share-settings-with-a-team.md) | accepted | teams share settings as a file or text; only what decides the color travels | 2026-11-27 |
 | [ADR-012](ADR-012-wait-for-linkedin-and-grey-when-unread.md) | accepted | wait for the profile, retry for about half a minute, and show a grey ? when it could not be read | 2026-11-27 |
+| [ADR-013](ADR-013-age-only-limits-and-green-needs-every-rule.md) | accepted | account age only limits, and green needs every rule green | 2026-12-01 |
 
-By status: 11 accepted, 1 superseded.
+By status: 12 accepted, 1 superseded.
