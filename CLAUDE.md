@@ -12,4 +12,9 @@ The owner's defaults are in `~/.claude/CLAUDE.md`; this file holds only what is 
   menus by itself runs only while `collection.automatic` is not `false`, or when the person clicked.
 - **A version lives in two files**: `extension/manifest.json` and `package.json`. Releasing:
   docs/getting-started.md.
+- **Before publishing, remind J to test locally** and wait for the go-ahead: load `extension/` from the branch
+  in Chrome (**Load unpacked**, or reload it in `chrome://extensions`), reload LinkedIn, check a few real
+  profiles, always including J's two test profiles, a "rare" one and a "famous" one (their URLs are in the
+  agent's local memory, never in this public repository). The tests never reach LinkedIn (ADR-006), so only
+  J's own Chrome shows a release works.
 - A visual change needs `make test-visual-update` (Docker) and a look at the new images before committing.
