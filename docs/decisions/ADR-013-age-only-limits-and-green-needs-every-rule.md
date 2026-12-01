@@ -15,7 +15,7 @@ account with a verification is not one either. Green should mean every signal ag
   verifications yet", straight or curly apostrophe, "não tem verificações"), in `verdict.js` and `extract.js`.
   "1 connection" in the singular is read too.
 - **Account age only limits.** `account-created` keeps its bands (before 2016 passes, 2016 to 2022 caps at
-  yellow, after 2022 red) with **weight 0**: passing it adds nothing, and the panel shows it grey with "no
+  yellow, after 2022 red; replaced by months in ADR-015) with **weight 0**: passing it adds nothing, and the panel shows it grey with "no
   points". A passed gate never makes a profile green when no scored rule could be checked.
 - **Verifications and connections decide**, weight 3 each.
 - **Green only when every rule is green** (`verdict.greenOnlyIfAllGreen`, on by default, a switch in the

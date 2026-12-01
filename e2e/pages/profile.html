@@ -40,10 +40,14 @@
 </dialog>
 <script>
   const VERIFIED = ['Verifications', 'Identity', 'Verified by LinkedIn in April 2026', 'Learn more'];
+  // "Month YYYY" n months before today, as LinkedIn writes the join date.
+  const monthsAgo = n => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - n); return d.toLocaleString('en-US', {month: 'long', year: 'numeric'}); };
   const PROFILES = {
     'ada-example': {name: 'Ada Example', headline: 'Engineer at Example Co.', network: '2nd · 500+ connections', about: ['Joined', 'May 2013', 'Profile photo updated', 'March 2024', ...VERIFIED]},
-    'mid-example': {name: 'Mid Example', headline: 'Analyst at Example Co.', network: '3rd · 500+ connections', about: ['Joined', 'March 2020', ...VERIFIED]},
-    'new-account': {name: 'Nova Account', headline: 'Recruiter', network: '3rd · 12 connections', about: ['Joined', 'February 2023', 'No verifications']},
+    // Yellow: everything passes except verifications.
+    'mid-example': {name: 'Mid Example', headline: 'Analyst at Example Co.', network: '3rd · 500+ connections', about: ['Joined', 'March 2020', 'No verifications']},
+    // Created three months before today, so it stays under a year old whenever the tests run.
+    'new-account': {name: 'Nova Account', headline: 'Recruiter', network: '3rd · 12 connections', about: ['Joined', monthsAgo(3), 'No verifications']},
     // Ignores clicks for longer, like a slow LinkedIn start: the extension has to retry.
     'slow-start': {name: 'Slow Start', headline: 'Designer', network: '2nd · 250 connections', hydrateMs: 1500, about: ['Joined', 'June 2011', ...VERIFIED]},
     // A cold start: the network line shows up after 3 s and clicks count only after 7 s, longer than a few quick tries.

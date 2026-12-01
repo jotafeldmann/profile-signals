@@ -8,7 +8,7 @@ ADR with status `rejected` and its reason.
 | [ADR-001](ADR-001-plain-javascript-extension.md) | accepted | the extension is plain JavaScript with no build step | 2026-11-26 |
 | [ADR-002](ADR-002-manual-collection-by-default.md) | superseded | collection is manual by default; automatic is an opt-in setting | 2026-11-26 |
 | [ADR-003](ADR-003-name-profile-signals.md) | accepted | the project is named Profile Signals, not j-linkedin | 2026-11-26 |
-| [ADR-004](ADR-004-account-age-rule.md) | accepted | account age is the hard gate, with the generative-AI era as the red line | 2026-11-26 |
+| [ADR-004](ADR-004-account-age-rule.md) | superseded: (?) | account age is the hard gate, with the generative-AI era as the red line | 2026-11-26 |
 | [ADR-005](ADR-005-rules-through-the-worker-and-local-cache.md) | accepted | rules reach the page through the background worker; results are cached locally per profile URL | 2026-11-26 |
 | [ADR-006](ADR-006-tests-never-reach-linkedin.md) | accepted | browser tests run on synthetic pages; nothing reaches LinkedIn | 2026-11-26 |
 | [ADR-007](ADR-007-visual-tests-in-playwright-docker-image.md) | accepted | visual tests run in Playwright's Docker image, locally and in CI | 2026-11-26 |
@@ -19,5 +19,6 @@ ADR with status `rejected` and its reason.
 | [ADR-012](ADR-012-wait-for-linkedin-and-grey-when-unread.md) | accepted | wait for the profile, retry for about half a minute, and show a grey ? when it could not be read | 2026-11-27 |
 | [ADR-013](ADR-013-age-only-limits-and-green-needs-every-rule.md) | accepted | account age only limits, and green needs every rule green | 2026-12-01 |
 | [ADR-014](ADR-014-cache-keyed-to-the-version-30-days.md) | accepted | the cache is kept per extension version, for 30 days, with the age counted on reading | 2026-12-01 |
+| [ADR-015](ADR-015-account-age-in-months-red-under-a-year.md) | accepted | account age is counted in months from today; red only under 12 months | 2026-12-01 |
 
 By status: 13 accepted, 1 superseded.

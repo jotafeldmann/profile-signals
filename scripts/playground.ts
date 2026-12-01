@@ -6,5 +6,5 @@ const slug = process.env.PROFILE || 'ada-example';
 const context = await launch(false);
 const page = context.pages()[0] ?? await context.newPage();
 await page.goto(`https://www.linkedin.com/in/${slug}/`);
-console.log(`Synthetic profiles: ada-example, mid-example, new-account, slow-start (now: ${slug}).`);
+console.log(`Synthetic profiles: ada-example, mid-example, new-account, old-lonely, slow-start, cold-start, never-ready (now: ${slug}).`);
 await new Promise(resolve => context.on('close', resolve));

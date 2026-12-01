@@ -31,7 +31,7 @@ test('in manual mode, opening About this member yourself is read', async ({page,
   await page.waitForFunction(() => (window as unknown as {__fixture: {hydrated: boolean}}).__fixture.hydrated);
   await page.locator('#more').click();
   await page.getByRole('menuitem', {name: 'About this member'}).click();
-  await expect(dot(page)).toHaveAttribute('aria-label', /Yellow: Hard gate, Account created: 2020/, {timeout: 5000});
+  await expect(dot(page)).toHaveAttribute('aria-label', /Yellow: Not every rule is green: Verifications/, {timeout: 5000});
 });
 
 test('automatic collection rates each profile by the rules', async ({page, worker}) => {
@@ -39,7 +39,7 @@ test('automatic collection rates each profile by the rules', async ({page, worke
   await openProfile(page, 'ada-example');
   await expect(dot(page)).toHaveAttribute('aria-label', /Green/, {timeout: 10_000});
   await openProfile(page, 'new-account');
-  await expect(dot(page)).toHaveAttribute('aria-label', /Red: Hard gate, Account created: 2023, after 2022/, {timeout: 10_000});
+  await expect(dot(page)).toHaveAttribute('aria-label', /Red: Hard gate, Account age: ~3 months, below 12/, {timeout: 10_000});
   await dot(page).click();
   await expect(panel(page)).toContainText('12');
   await expect(panel(page)).toContainText('No verifications');
@@ -50,7 +50,7 @@ test('an old account with 1 connection and no verification is red', async ({page
   await openProfile(page, 'old-lonely');
   await expect(dot(page)).toHaveAttribute('aria-label', /Red: Weighted score 25%/, {timeout: 10_000});
   await dot(page).click();
-  await expect(panel(page)).toContainText('2013, before 2016 · no points');
+  await expect(panel(page)).toContainText(/~\d+ months · no points/);
   await expect(panel(page)).toContainText('doesn’t have any verifications yet');
 });
 
@@ -119,7 +119,7 @@ test('a cache entry from another version is collected again; a current one gets 
   expect((await counts(page)).aboutOpened).toBe(0);
   await dot(page).click();
   await expect(panel(page)).toContainText(`with ${installed}`);
-  await expect(panel(page).locator('.line', {hasText: 'Account age'})).not.toContainText('~1 month');
+  await expect(panel(page)).not.toContainText('~1 month'); // the stored age, counted again from today
 });
 
 test('the panel closes on a click elsewhere and on Escape', async ({page}) => {
@@ -235,5 +235,5 @@ test('pasted text that is not settings is refused and changes nothing', async ({
   await page.getByRole('button', {name: 'Load the pasted text'}).click();
   await expect(page.locator('#status')).toHaveText('This is not a settings file: the text is not valid JSON.');
   await expect(page.locator('#rules .rule')).toHaveCount(3);
-  await expect(page.locator('#rules .rule').first()).toContainText('Account created');
+  await expect(page.locator('#rules .rule').first()).toContainText('Account age');
 });

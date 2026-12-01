@@ -4,8 +4,8 @@
 
 <p>
   <img src="docs/images/preview-green.png" width="250" alt="A green dot next to a profile name, with the panel open: every rule passes">
-  <img src="docs/images/preview-yellow.png" width="250" alt="A yellow verdict: the account was created between 2016 and 2022">
-  <img src="docs/images/preview-red.png" width="250" alt="A red verdict: the account was created after 2022, with no verifications and few connections">
+  <img src="docs/images/preview-yellow.png" width="250" alt="A yellow verdict: every rule passes except verifications">
+  <img src="docs/images/preview-red.png" width="250" alt="A red verdict: the account is under a year old, with no verifications and few connections">
 </p>
 
 A Chrome extension that reads what LinkedIn already shows about a member profile (account creation date,
@@ -70,7 +70,7 @@ Everything that decides the color is a setting: **Settings** in the panel, or ri
 <img src="docs/images/settings.png" width="600" alt="The settings tab: verdict thresholds, automatic collection, rules and cache">
 
 - **Hard gates:** turn any rule into a gate, or stop it being one. A red gate makes the profile red, a yellow
-  gate caps it at yellow. By default only **Account created** is a gate.
+  gate caps it at yellow. By default only **Account age** is a gate: under 12 months old is red.
 - **Rules:** turn each one on or off, reorder them (the order is the priority), set its weight and its
   limits (the years, the connection counts, the color when nothing is shown).
 - **Verdict:** green only when every rule is green (default), and the score from which a profile is yellow

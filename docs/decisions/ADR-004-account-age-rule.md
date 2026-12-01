@@ -1,7 +1,7 @@
 # ADR-004: account age is the hard gate, with the generative-AI era as the red line
 
 **Date:** 2026-11-26
-**Status:** accepted. Its weights and green threshold are superseded by ADR-013: account age now only limits.
+**Status:** superseded: its weights and green threshold by ADR-013 (account age only limits), its year bands by ADR-015 (age in months, red under 12).
 **Context:** J asked for configurable rules, with this default: an account created before 2016 is green, around 2020 yellow, after 2022 red, because of the AI era.
 
 ## Decision

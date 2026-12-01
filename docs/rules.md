@@ -18,27 +18,26 @@ apply at once to open LinkedIn tabs; **Reset to defaults** returns to the file.
 
 ## Defaults
 
-| Rule            | Weight | Hard gate | Green                  | Yellow       | Red           |
-| --------------- | ------ | --------- | ---------------------- | ------------ | ------------- |
-| Account created | 0      | yes       | before 2016 (no points) | 2016 to 2022 | after 2022    |
-| Verifications   | 3      | no        | any verification shown | none shown   | (never)       |
-| Connections     | 3      | no        | 100 or more            | 20 to 99     | fewer than 20 |
+| Rule            | Weight | Hard gate | Green                       | Yellow     | Red              |
+| --------------- | ------ | --------- | --------------------------- | ---------- | ---------------- |
+| Account age     | 0      | yes       | 12 months or more (no points) | (never)  | under 12 months  |
+| Verifications   | 3      | no        | any verification shown      | none shown | (never)          |
+| Connections     | 3      | no        | 100 or more                 | 20 to 99   | fewer than 20    |
 
 An old account is not a good sign by itself: accounts are bought, aged on purpose or left unused. So account
 age only limits the color, never raises it, and green needs every rule green (ADR-013):
 
 | Example                                  | Color  | Why                                              |
 | ---------------------------------------- | ------ | ------------------------------------------------ |
-| 2013, 500+, verified                     | green  | every rule green                                 |
-| 2013, 500+, no verification              | yellow | verifications not green; score 75%               |
-| 2013, 1 connection, verified             | yellow | connections red; score 50%                       |
-| 2013, 1 connection, no verification      | red    | score 25%                                        |
-| 2019, 500+, verified                     | yellow | the account-age gate caps it                     |
-| 2024, 500+, verified                     | red    | the account-age gate                             |
+| 10 years old, 500+, verified             | green  | every rule green                                 |
+| 2 years old, 500+, verified              | green  | every rule green                                 |
+| 10 years old, 500+, no verification      | yellow | verifications not green; score 75%               |
+| 10 years old, 1 connection, verified     | yellow | connections red; score 50%                       |
+| 10 years old, 1 connection, no verification | red | score 25%                                        |
+| 5 months old, 500+, verified             | red    | the account-age gate                             |
 
-Accounts created after 2022 are red by default because late 2022 began the generative-AI era (ChatGPT
-launched in November 2022): realistic photos, CVs and posts became cheap, and fake profiles became easy to
-produce at scale (ADR-004).
+Account age is counted in months from today, from the month and year LinkedIn shows, so "the last 12
+months" moves with time instead of a fixed year turning every later account red (ADR-015).
 
 `500+` counts as 500: LinkedIn does not show the exact number. Creator profiles may show only followers;
 then the connections rule is left out of the score.

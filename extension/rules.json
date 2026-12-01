@@ -17,15 +17,15 @@
   },
   "rules": [
     {
-      "id": "account-created",
-      "label": "Account created",
-      "field": "created",
-      "type": "year",
+      "id": "account-age",
+      "label": "Account age",
+      "field": "age",
+      "type": "number",
       "weight": 0,
       "hardGate": true,
-      "greenBefore": 2016,
-      "redAfter": 2022,
-      "_comment": "A limit, not a score (weight 0, ADR-013): an old account proves nothing (accounts are bought, aged on purpose or abandoned), so before 2016 it only passes the gate; from 2016 to 2022 the profile is at most yellow; after 2022 it is red. Late 2022 starts the generative-AI era (ChatGPT launched in November 2022): realistic photos, CVs and posts became cheap, and fake profiles became easy to produce at scale."
+      "greenAtLeast": 12,
+      "redBelow": 12,
+      "_comment": "Months since the account was created, counted from today (LinkedIn shows only the month and year). A limit, not a score (weight 0, ADR-013): an account created in the last 12 months makes the profile red; an older one only passes, since an old account proves nothing (accounts are bought, aged on purpose or abandoned). Counted from today rather than from a fixed year, so the line moves with time (ADR-015)."
     },
     {
       "id": "verification",
