@@ -53,6 +53,11 @@ then the connections rule is left out of the score.
 Fields: `created`, `age` (months since `created`, as `~30 months`), `connections`, `followers`, `mutual`,
 `degree`, `photo`, `contact`, `verification`.
 
+There is no rule for a missing profile photo, and none can be built from what LinkedIn shows: a member
+chooses who sees their photo, and to everyone else a hidden photo shows the same grey silhouette as no photo,
+with no "Profile photo updated" line in the About panel either (ADR-016). `photo` is that date, shown when
+LinkedIn gives it.
+
 ## Share with your team
 
 **Share my settings** in the settings tab downloads `profile-signals-config.json`, or copies the same text,

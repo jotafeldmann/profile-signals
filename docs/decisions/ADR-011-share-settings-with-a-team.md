@@ -19,7 +19,7 @@ A **Share with your team** section at the top of the settings tab:
 
 - **Sharing collection and cache too:** automatic collection is a risk each person takes for their own LinkedIn account (ADR-009); a teammate's file must not turn it on.
 - **A link or a server to sync settings:** the extension has no server, and a file sent in chat is enough.
-- **"No photo" as red in the example:** the only photo field is "Profile photo updated" from the About panel; its absence does not show that there is no photo. It needs a check on a real profile first (`real-linkedin-check` in HANDOFF.md). "AI photo" cannot be judged deterministically and stays out.
+- **"No photo" as red in the example:** the only photo field is "Profile photo updated" from the About panel; its absence does not show that there is no photo. It needs a check on a real profile first (`real-linkedin-check` in HANDOFF.md). Checked and rejected in ADR-016. "AI photo" cannot be judged deterministically and stays out.
 
 ## Consequences
 

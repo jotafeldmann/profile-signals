@@ -20,5 +20,6 @@ ADR with status `rejected` and its reason.
 | [ADR-013](ADR-013-age-only-limits-and-green-needs-every-rule.md) | accepted | account age only limits, and green needs every rule green | 2026-12-01 |
 | [ADR-014](ADR-014-cache-keyed-to-the-version-30-days.md) | accepted | the cache is kept per extension version, for 30 days, with the age counted on reading | 2026-12-01 |
 | [ADR-015](ADR-015-account-age-in-months-red-under-a-year.md) | accepted | account age is counted in months from today; red only under 12 months | 2026-12-01 |
+| [ADR-016](ADR-016-no-photo-rule.md) | rejected | no rule for a missing profile photo | 2026-12-01 |
 
-By status: 13 accepted, 1 superseded.
+By status: 13 accepted, 1 rejected, 1 superseded.
