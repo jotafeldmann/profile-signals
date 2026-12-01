@@ -4,6 +4,8 @@ The owner's defaults are in `~/.claude/CLAUDE.md`; this file holds only what is 
 
 - **The repository is public.** Never commit real LinkedIn content: no saved profile pages, screenshots of
   real profiles, names or URLs of real people. Test data is invented (`e2e/pages/profile.html`).
+  Profiles J shares in chat are internal only: never in a commit, issue, PR, release note, tag message or any
+  request to an outside service; describe the case with invented data instead.
 - **Tests never reach LinkedIn** (ADR-006). New browser tests go through `e2e/fixtures.ts`, which refuses every
   web request except the synthetic profile routes.
 - **`extension/` is exactly what ships**, plain JavaScript without a build (ADR-001). A new file there goes into
