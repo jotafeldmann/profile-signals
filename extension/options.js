@@ -57,7 +57,7 @@ function render() {
   $('#allGreen').checked = config.verdict.greenOnlyIfAllGreen === true;
   $('#automatic').checked = config.collection.automatic !== false;
   $('#cacheOn').checked = config.cache.enabled !== false;
-  $('#cacheDays').value = config.cache.days ?? 90;
+  $('#cacheDays').value = config.cache.days ?? 30;
   $('#rules').replaceChildren(...config.rules.map(ruleCard));
   $('#json').value = JSON.stringify(config, null, 2);
 }

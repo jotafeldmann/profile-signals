@@ -5,9 +5,9 @@
     "automatic": true
   },
   "cache": {
-    "_comment": "Collected profiles are kept in this Chrome profile (chrome.storage.local), keyed by the profile URL, so a profile is not collected again until the entry is older than days. Refresh in the panel always collects again. enabled: false turns the cache off.",
+    "_comment": "Collected profiles are kept in this Chrome profile (chrome.storage.local), keyed by the profile URL, so a profile is not collected again until the entry is older than days or was written by another version of the extension (ADR-014). 30 days: the creation date never changes and the network line is read live on every visit, so mainly verifications go stale. Only what was read is kept, never the color. Refresh in the panel always collects again. enabled: false turns the cache off.",
     "enabled": true,
-    "days": 90
+    "days": 30
   },
   "verdict": {
     "_comment": "Weighted score: green counts 1, yellow 0.5, red 0. Fields LinkedIn did not show are left out of the score. greenOnlyIfAllGreen: true makes a profile green only when every rule that could be checked is green; otherwise the score decides between yellow and red. A hard gate caps the result.",

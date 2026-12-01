@@ -41,7 +41,7 @@
   const loading=state=>state?.status==='loading'&&state?.progress;
   // Share of the work done: halfway through the current step, never 100% until finished.
   function percent(state){const p=state?.progress;return p?Math.round(100*(p.step-0.5)/p.total):0;}
-  function cacheText(state){const d=new Date(state.collectedAt);const days=Math.floor((Date.now()-state.collectedAt)/864e5);return `🕘 From cache, collected ${d.toLocaleDateString()} (${days===0?'today':days===1?'1 day ago':days+' days ago'}). Refresh collects again.`;}
+  function cacheText(state){const d=new Date(state.collectedAt);const days=Math.floor((Date.now()-state.collectedAt)/864e5);return `🕘 From cache, collected ${d.toLocaleDateString()}${state.version?' with '+state.version:''} (${days===0?'today':days===1?'1 day ago':days+' days ago'}). Refresh collects again.`;}
   function summary(state){
     const p=loading(state);if(p)return `Collecting: step ${p.step} of ${p.total}, ${p.label}`;
     if(state?.status==='error')return 'Collection failed';

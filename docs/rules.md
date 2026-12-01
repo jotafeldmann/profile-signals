@@ -81,7 +81,10 @@ Missing verification alone makes a profile red with it, and many genuine members
 
 ## Cache
 
-Each collected profile is kept for 90 days, keyed by its URL (`/in/<slug>`), so revisiting it shows the result
-at once and opens nothing. A cached result shows 🕘 on the dot and the panel says when it was
-collected. **Refresh now** collects again. The settings tab changes the days, turns the cache off, or clears
-it. Only profiles whose creation date was read are cached.
+Each collected profile is kept for 30 days, keyed by its URL (`/in/<slug>`), so revisiting it shows the result
+at once and opens nothing. The cache keeps what was read, never the color: the color is worked out again with
+your current rules on every visit, so changing the rules needs no new collection. A cached result shows 🕘 on
+the dot and the panel says when, and with which version, it was collected. An entry written by another version
+of the extension is collected again on the next visit, since a new version may read the page differently, and
+the account age is counted from today (ADR-014). **Refresh now** collects again. The settings tab changes the
+days, turns the cache off, or clears it. Only profiles whose creation date was read are cached.

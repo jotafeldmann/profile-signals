@@ -76,7 +76,8 @@ Everything that decides the color is a setting: **Settings** in the panel, or ri
 - **Verdict:** green only when every rule is green (default), and the score from which a profile is yellow
   (50%) or, with that switch off, green (75%). An old account alone never makes a profile green.
 - **Collection:** automatic on every profile (default) or only when you click.
-- **Cache:** on or off, and how many days a result is kept (90).
+- **Cache:** on or off, and how many days a result is kept (30). It keeps what was read, not the color, so
+  new rules apply at once; a new version of the extension collects each profile again on the next visit.
 - **Share with your team:** download your settings as a file, or copy them, and send them; a teammate loads
   the file or pastes the text, reviews it and saves. Only the verdict and the rules travel. An example:
   [worst signal wins](docs/examples/worst-signal-wins.json).

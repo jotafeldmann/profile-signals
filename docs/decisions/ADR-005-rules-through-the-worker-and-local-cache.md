@@ -7,7 +7,7 @@
 ## Decision
 
 - The background worker answers `profile-signals:rules` with the saved settings or `rules.json`. The file is not a web-accessible resource, so pages cannot probe for it.
-- Each collected profile is stored in `chrome.storage.local` under `profile:/in/<slug>` for 90 days (configurable), only when the creation date was read. **Refresh now** replaces it.
+- Each collected profile is stored in `chrome.storage.local` under `profile:/in/<slug>` for 90 days (configurable; 30 and keyed to the extension version since ADR-014), only when the creation date was read. **Refresh now** replaces it.
 
 ## Rejected
 

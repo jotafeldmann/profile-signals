@@ -18,5 +18,6 @@ ADR with status `rejected` and its reason.
 | [ADR-011](ADR-011-share-settings-with-a-team.md) | accepted | teams share settings as a file or text; only what decides the color travels | 2026-11-27 |
 | [ADR-012](ADR-012-wait-for-linkedin-and-grey-when-unread.md) | accepted | wait for the profile, retry for about half a minute, and show a grey ? when it could not be read | 2026-11-27 |
 | [ADR-013](ADR-013-age-only-limits-and-green-needs-every-rule.md) | accepted | account age only limits, and green needs every rule green | 2026-12-01 |
+| [ADR-014](ADR-014-cache-keyed-to-the-version-30-days.md) | accepted | the cache is kept per extension version, for 30 days, with the age counted on reading | 2026-12-01 |
 
-By status: 12 accepted, 1 superseded.
+By status: 13 accepted, 1 superseded.

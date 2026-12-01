@@ -103,6 +103,25 @@ test('a cached profile opens nothing, and Refresh now collects again', async ({p
   expect((await counts(page)).aboutOpened).toBe(1);
 });
 
+test('a cache entry from another version is collected again; a current one gets its age counted from today', async ({page, worker}) => {
+  await configure(worker, automatic);
+  const entry = (version: string) => ({name: 'Ada Example', collectedAt: Date.now() - 86_400_000, version,
+    data: {created: 'May 2013', age: '~1 month', connections: '500+', verification: 'Identity: Verified by LinkedIn in April 2026'}});
+  await worker.evaluate(async e => chrome.storage.local.set({'profile:/in/ada-example': e}), entry('0.0.1'));
+  await openProfile(page, 'ada-example');
+  await expect(dot(page)).toHaveAttribute('aria-label', /^Profile Signals: Green/, {timeout: 10_000});
+  expect((await counts(page)).aboutOpened).toBe(1);
+
+  const installed = await worker.evaluate(() => chrome.runtime.getManifest().version);
+  await worker.evaluate(async e => chrome.storage.local.set({'profile:/in/ada-example': e}), entry(installed));
+  await page.reload();
+  await expect(dot(page)).toHaveAttribute('aria-label', /^Profile Signals: \[cached\] Green/, {timeout: 5000});
+  expect((await counts(page)).aboutOpened).toBe(0);
+  await dot(page).click();
+  await expect(panel(page)).toContainText(`with ${installed}`);
+  await expect(panel(page).locator('.line', {hasText: 'Account age'})).not.toContainText('~1 month');
+});
+
 test('the panel closes on a click elsewhere and on Escape', async ({page}) => {
   await openProfile(page, 'ada-example');
   await dot(page).click();

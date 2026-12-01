@@ -1,7 +1,7 @@
 // Runs on LinkedIn: finds the profile, collects (automatically, or only on request when turned off), caches and draws the dot.
 (() => {
   const UI = globalThis.ProfileSignalsUI, V = globalThis.ProfileSignalsVerdict, X = globalThis.ProfileSignalsExtract;
-  const {clean, heading, extractNetwork, dialogs, aboutDialog, extractAbout, findMenu, findItem} = X;
+  const {clean, heading, extractNetwork, dialogs, aboutDialog, extractAbout, findMenu, findItem, ageFrom} = X;
   let rules = null, rulesError = '', cacheChecked = false, update = null;
   let route = '', state = {status: 'loading', data: {}}, host, shadow, opened = false, generation = 0, busy = false, lastAttempt = 0;
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -12,26 +12,31 @@
   // Automatic collection opens LinkedIn's menus by itself on every profile. It is on unless turned off (ADR-009).
   const automatic = () => rules?.collection?.automatic !== false;
 
-  // Long-lived cache per profile, keyed by the profile URL path (/in/<slug>), in chrome.storage.local.
-  // A fresh entry is shown at once and LinkedIn is not touched; Refresh collects again and overwrites it.
+  // Cache per profile, keyed by the profile URL path (/in/<slug>), in chrome.storage.local. It keeps what was
+  // read, never the color: the verdict is worked out again with the current rules on every visit. An entry is
+  // used only while it is younger than cache.days and was written by this version of the extension, since a
+  // new version may read the page differently (ADR-014). Refresh collects again and overwrites it.
+  const installed = chrome.runtime.getManifest().version;
   const cacheKey = () => 'profile:' + decodeURIComponent(current()).toLowerCase();
   const cacheOn = () => rules?.cache?.enabled !== false;
-  const cacheDays = () => Number(rules?.cache?.days ?? 90);
+  const cacheDays = () => Number(rules?.cache?.days ?? 30);
   async function readCache(token) {
     try {
       if (!cacheOn()) return;
       const key = cacheKey(); const got = (await chrome.storage.local.get(key))[key];
       if (token !== generation || busy) return;
-      if (got?.data?.created && Date.now() - got.collectedAt < cacheDays() * 864e5) {
-        state = {status: 'done', data: {...got.data}, name: got.name, fromCache: true, collectedAt: got.collectedAt, note: ''};
+      if (got?.data?.created && got.version === installed && Date.now() - got.collectedAt < cacheDays() * 864e5) {
+        // The account age is counted from today, not from the day it was collected.
+        const data = {...got.data, age: ageFrom(got.data.created) || got.data.age};
+        state = {status: 'done', data, name: got.name, fromCache: true, collectedAt: got.collectedAt, version: got.version, note: ''};
         lastAttempt = Date.now(); judge(); draw();
       }
     } catch { /* no cache: go on as usual */ } finally { if (token === generation) cacheChecked = true; }
   }
   function saveCache() {
     if (!cacheOn() || !state.data.created) return;
-    state.fromCache = false; state.collectedAt = Date.now();
-    chrome.storage.local.set({[cacheKey()]: {name: state.name, data: state.data, collectedAt: state.collectedAt}}).catch(() => {});
+    state.fromCache = false; state.collectedAt = Date.now(); state.version = installed;
+    chrome.storage.local.set({[cacheKey()]: {name: state.name, data: state.data, collectedAt: state.collectedAt, version: installed}}).catch(() => {});
   }
 
   function merge(data) { for (const [k, v] of Object.entries(data)) if (v) state.data[k] = v; }

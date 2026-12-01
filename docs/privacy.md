@@ -14,8 +14,9 @@ known, it stops asking until you update.
 
 - Your settings, in `chrome.storage.local` of this Chrome profile.
 - The update check: the latest version GitHub gave and when it was asked.
-- The cache: for each collected profile, the name, the fields listed in the panel and the collection date,
-  in the same place, until the entry expires (90 days by default) or you clear it in the settings tab.
+- The cache: for each collected profile, the name, the fields listed in the panel, the collection date and
+  the extension version, in the same place, until the entry expires (30 days by default), a new version of the
+  extension collects it again, or you clear it in the settings tab.
   Removing the extension deletes all of it.
 
 ## LinkedIn's terms
